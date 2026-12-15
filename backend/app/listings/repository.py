@@ -26,7 +26,8 @@ def search(query, *, active_only, owner=None):
     term = query.strip()
     if term:
         rows = rows.filter(or_(Listing.title.icontains(term, autoescape=True),
-                               Listing.description.icontains(term, autoescape=True)))
+                               Listing.description.icontains(term, autoescape=True),
+                               Listing.location.icontains(term, autoescape=True)))
     return rows.order_by(Listing.created_at.desc(), Listing.id.desc()).all()
 
 
