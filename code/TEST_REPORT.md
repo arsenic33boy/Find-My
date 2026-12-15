@@ -1,133 +1,48 @@
-# گزارش مستندات و شواهد آزمون --- پروژه Find My
+# گزارش آزمون Find My
 
-**بخش:** فرم ثبت آگهی و اعتبارسنجی اطلاعات\
-**هدف گزارش:** ارائه‌ی شواهد تصویری از رابط کاربری و نتایج آزمون‌های توابع
-اعتبارسنجی
-
----
-
-## ۱. معرفی
-
-این گزارش برای مستندسازی عملکرد فرم ثبت آگهی در پروژه‌ی **Find My** تهیه
-شده است. تصاویر این پوشه دو بخش را نشان می‌دهند:
-
-- عملکرد فرم ثبت آگهی در حالت عادی، ثبت موفق و ورود اطلاعات نامعتبر
-- نتیجه‌ی اجرای آزمون‌های خودکار توابع اعتبارسنجی
-
-این مستند کمک می‌کند بدون اجرای مستقیم پروژه نیز بتوان روند کار و نتایج
-ثبت‌شده را بررسی کرد. برای بررسی مستقل، فایل‌های کد و دستورهای اجرای
-آزمون‌ها نیز در پروژه قرار دارند.
-
-## ۲. شواهد مربوط به رابط کاربری
-
-### تصویر ۱ --- فرم ثبت آگهی در حالت اولیه
-
-![فرم ثبت آگهی در حالت اولیه](screenshots/01-form-empty.png)
-
-در این تصویر، فرم ثبت آگهی پیش از ورود اطلاعات نمایش داده شده است.
-فیلدهای اصلی شامل نوع آگهی، عنوان، توضیحات، دسته‌بندی، محل و تاریخ هستند.
-
-### تصویر ۲ --- فرم تکمیل‌شده
-
-![فرم تکمیل‌شده](screenshots/02-form-filled.png)
-
-در این تصویر، نمونه‌ای از اطلاعات واردشده در فرم دیده می‌شود؛ از جمله
-عنوان آگهی، توضیحات، دسته‌بندی، محل و تاریخ.
-
-### تصویر ۳ --- پیام ثبت موفق
-
-![پیام ثبت موفق](screenshots/03-success-message.png)
-
-این تصویر پیام موفقیت پس از ثبت آگهی را نشان می‌دهد. پیام تأیید می‌کند که
-آگهی با موفقیت ثبت شده است.
-
-### تصویر ۴ --- نمایش خطاهای اعتبارسنجی فرم
-
-![خطاهای اعتبارسنجی فرم](screenshots/04-validation-errors.png)
-
-در این تصویر، فرم با اطلاعات ناقص یا نامعتبر ارسال شده است. سامانه پیام
-کلی خطا و پیام‌های راهنمای مربوط به فیلدهای نیازمند اصلاح را نمایش می‌دهد؛
-برای نمونه، عنوان کوتاه، توضیحات ناکافی و محل واردنشده مشخص شده‌اند.
-
-## ۳. شواهد آزمون توابع اعتبارسنجی
-
-### تصویر ۵ --- اجرای `invalidTest.js`
-
-![خروجی اجرای تست نامعتبر](screenshots/05-invalid-test.png)
-
-این اسکریپت سه حالت را بررسی می‌کند:
-
-1.  **آگهی معتبر:** تابع `validateListing` برای داده‌ی معتبر یک آبجکت
-    خالی برمی‌گرداند؛ یعنی خطایی شناسایی نشده است.
-2.  **آگهی نامعتبر:** تابع `validateListing` پنج خطا را برای فیلدهای
-    `title`، `desc`، `category`، `place` و `date` گزارش می‌کند.
-3.  **پرتاب خطا:** تابع `assertValidListing` برای داده‌ی نامعتبر خطایی با
-    نام `ValidationError` و پیام «آگهی نامعتبر است» ایجاد می‌کند و
-    فیلدهای دارای خطا را در ویژگی `fields` قرار می‌دهد.
-
-**نتیجه‌ی مشاهده‌شده:** هر سه بخش در خروجی ثبت‌شده اجرا شده‌اند و فیلدهای
-نامعتبر شناسایی شده‌اند.
-
-### تصویر ۶ --- اجرای `listing.test.js`
-
-![نتیجه آزمون‌های خودکار](screenshots/06-listing-tests.png)
-
-خروجی ثبت‌شده‌ی اجرای آزمون‌ها این نتایج را نشان می‌دهد:
-
-شاخص نتیجه
-
----
-
-تعداد آزمون‌ها ۷
-آزمون‌های موفق ۷
-آزمون‌های ناموفق ۰
-آزمون‌های لغوشده ۰
-آزمون‌های ردشده یا ردگیری‌نشده ۰
-
-بنابراین، در اجرای نمایش‌داده‌شده، هر هفت آزمون با موفقیت انجام شده‌اند.
-
-## ۴. نحوه‌ی اجرای آزمون‌ها
-
-از پوشه‌ی اصلی مخزن `Find-My`، دستورات زیر را در ترمینال اجرا کنید.
-
-**اجرای آزمون‌های خودکار:**
+از پوشه اصلی در PowerShell دستور زیر را اجرا کنید. این دستور نتیجه هر تست و تعداد موارد موفق و ناموفق را نشان می‌دهد.
 
 ```powershell
-node --test .\code\userStoryTest\FunctionTest\listing.test.js
+.\test.cmd
 ```
 
-**اجرای اسکریپت بررسی آگهی معتبر و نامعتبر:**
+برای نصب روی سیستم جدید [راهنمای راه‌اندازی](../README.md) را ببینید. داده‌های آزمایش در حافظه یا فایل موقت قرار می‌گیرند. اجرای برنامه اصلی برای تست‌ها لازم نیست.
+
+| مجموعه | تعداد | محدوده |
+|---|---:|---|
+| [واحد پایتون](../backend/tests/test_units.py) | ۲۶ | احراز هویت، خروج، نقش، اعتبارسنجی، ایجاد، جست‌وجو، جزئیات، مجوزها و مدیریت |
+| [API](../backend/tests/test_api.py) و [سناریوهای تکمیلی](../backend/tests/test_features.py) | ۳۹ | نشست، CSRF، SQLite، پاسخ خطا، حفظ داده و حساب آزمایشی |
+| [سناریوهای جامع](../backend/tests/test_workflows.py) | ۵ | گردش آگهی، ماندگاری، نقش‌ها و نشست‌ها، تاریخ و جست‌وجو |
+| [هم‌زمانی](../backend/tests/test_concurrency.py) | ۲ | فقط یک پاسخ ۲۰۰ و یک پاسخ ۴۰۹ برای درخواست‌های رقیب هر نقش |
+| [واحد جاوااسکریپت](userStoryTest/FunctionTest/listing.test.js) | ۱۴ | محدودیت فیلدها، دسته‌بندی، ارقام فارسی، سال کبیسه و روزهای هفته تقویم شمسی |
+| [مرورگر](../backend/tests/browser.cjs) | ۱ | ورود، بازیابی نشست، ثبت هر دو نوع، انتخاب و ذخیره تاریخ شمسی، جست‌وجو، تماس، بازگشت، حذف و خروج در Chrome |
+
+برای اجرای پنج سناریوی جدید از ریشه پروژه در PowerShell از دستور زیر استفاده کنید.
 
 ```powershell
-node .\code\userStoryTest\FunctionTest\invalidTest.js
+.\backend\.venv\Scripts\python.exe -m pytest -m workflow -v
 ```
 
-برای اجرای این دستورات، Node.js باید روی سیستم نصب باشد.
+## پوشش نیازمندی‌ها
 
-## ۵. محل فایل‌های مرتبط در پروژه
+| شناسه SRS | نمونه تست‌ها |
+|---|---|
+| FR1–FR5 | `test_login_normalizes_email_and_returns_role`, `test_blank_credentials`, `test_csrf_session_login_and_logout` |
+| FR6–FR10 | `test_create_ignores_forged_fields_and_appears_immediately`, `test_invalid_field`, `test_staff_cannot_create_listing` |
+| FR11–FR16 | `test_search_and_visibility`, `test_empty_search_returns_active_only` |
+| FR17–FR20 | `test_student_details_exposes_reporter_email_only`, `test_unavailable_details` |
+| FR21–FR26 | `test_staff_search_return_delete_and_retention`, `test_simultaneous_returns_have_one_winner` |
+| FR27–FR31 | `test_student_error_precedence`, `test_student_return_hidden_everywhere`, `test_student_can_return_own_listing_once` |
+| FR32–FR35 | `test_authentication_before_csrf`, `test_student_cannot_access_staff_endpoints`, `browser.cjs` |
 
-```text
-code/
-├── CODE_README.md
-├── TEST_REPORT.md
-├── evidence/
-│   └── screenshots/
-│       ├── 01-form-empty.png
-│       ├── 02-form-filled.png
-│       ├── 03-success-message.png
-│       ├── 04-validation-errors.png
-│       ├── 05-invalid-test.png
-│       └── 06-listing-tests.png
-└── userStoryTest/
-    ├── FunctionTest/
-    └── userStory_test/
+## اجرای جداگانه
+
+```powershell
+node --test code/userStoryTest/FunctionTest/listing.test.js
+cd backend
+.\.venv\Scripts\python -m pytest -v tests/test_units.py
+.\.venv\Scripts\python -m pytest -v
+.\.venv\Scripts\python check_browser.py
 ```
 
-## ۶. جمع‌بندی
-
-تصاویر این گزارش، هم نمونه‌هایی از وضعیت‌های مختلف فرم ثبت آگهی را مستند
-می‌کنند و هم خروجی اجرای آزمون‌های اعتبارسنجی را نشان می‌دهند. بر اساس
-خروجی‌های ثبت‌شده، اجرای `invalidTest.js` سه سناریوی نمایش‌داده‌شده را بررسی
-کرده و اجرای `listing.test.js` با **۷ آزمون موفق و بدون آزمون ناموفق**
-پایان یافته است.
-:::
+آزمون مرورگر به Chrome و نصب وابستگی‌ها با `npm ci` در پوشه backend نیاز دارد. در صورت نبود Playwright، دستور کلی از این بخش با پیام مشخص عبور می‌کند.

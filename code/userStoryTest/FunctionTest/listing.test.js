@@ -1,6 +1,23 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { validateListing, rules, toEn } = require('../userStory_test/validators');
+const { validateListing, rules, toEn, monthLength, monthOffset, todayJalali } = require('../Submit-Ad/validators');
+
+test('Jalali month lengths include leap Esfand', () => {
+  assert.equal(monthLength(1403,6),31);
+  assert.equal(monthLength(1403,7),30);
+  assert.equal(monthLength(1402,12),29);
+  assert.equal(monthLength(1403,12),30);
+});
+
+test('Calendar columns start on Saturday and agree with Gregorian weekdays', () => {
+  for (let year=1990;year<=2035;year++) {
+    for (let month=0;month<12;month++) {
+      const date = new Date(year,month,15);
+      const [y,m,d] = todayJalali(date);
+      assert.equal((monthOffset(y,m)+d-1)%7,(date.getDay()+1)%7);
+    }
+  }
+});
 
 // تاریخ «امروز» رو ثابت می‌گیریم تا تست‌ها همیشه نتیجه‌ی یکسان بدن
 const TODAY = [1405, 9, 1];
@@ -47,3 +64,20 @@ test('ارقام فارسی و انگلیسی هر دو در تاریخ پذیر
   assert.equal(toEn('۱۴۰۵'), '1405');
 });
 
+
+for (const [field,min,max] of [['title',5,100],['desc',15,500],['place',2,100]]) {
+  test(field + ' validates trimmed limits', () => {
+    assert.ok(rules[field](' ' + 'a'.repeat(min-1)));
+    assert.equal(rules[field]('a'.repeat(min)), '');
+    assert.equal(rules[field]('a'.repeat(max)), '');
+    assert.ok(rules[field]('a'.repeat(max+1)));
+  });
+}
+test('Reject unknown categories', () => {
+  assert.ok(rules.category('Unsupported'));
+  assert.equal(rules.category('Documents'), '');
+});
+test('Esfand day 30 only in leap years', () => {
+  assert.ok(rules.date('1402/12/30',TODAY));
+  assert.equal(rules.date('1403/12/30',TODAY),'');
+});

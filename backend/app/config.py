@@ -1,11 +1,12 @@
 import os
+import secrets
 from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
 class Config:
-    SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
+    SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL", "sqlite:///" + str(Path(__file__).resolve().parents[1] / "instance" / "find_my.db")
     )

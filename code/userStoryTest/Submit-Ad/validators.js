@@ -30,16 +30,31 @@
     g2j(now.getFullYear(), now.getMonth() + 1, now.getDate());
 
 
+  // Match the server's 33-year Jalali cycle. Only differences between years matter.
+  const yearStart = y => 365*y + Math.floor((y+1595)/33)*8 + Math.floor(((y+1595)%33+3)/4);
+  function monthLength(y, m) {
+    if (m <= 6) return 31;
+    if (m <= 11) return 30;
+    return yearStart(y+1) - yearStart(y) - 336;
+  }
+  function monthOffset(y, m) {
+    // Saturday is column 0. Farvardin 1, 1404 was Friday.
+    const days = yearStart(y) - yearStart(1404) + 30*(m-1) + Math.min(m-1,6);
+    return ((days + 6) % 7 + 7) % 7;
+  }
+  const length = value => Array.from(String(value || '').trim()).length;
+  const categories = ['Electronics','Documents','Clothing','Accessories','Other',
+    'الکترونیکی','مدارک','پوشاک','لوازم جانبی','سایر'];
   const rules = {
-    title: v => String(v || '').trim().length < 5 ? 'عنوان باید حداقل ۵ حرف باشه.' : '',
-    desc: v => String(v || '').trim().length < 15 ? 'یه کم بیشتر توضیح بده (حداقل ۱۵ حرف).' : '',
-    category: v => !v ? 'یه دسته‌بندی انتخاب کن.' : '',
-    place: v => String(v || '').trim().length < 3 ? 'محل رو بنویس.' : '',
+    title: v => length(v) >= 5 && length(v) <= 100 ? '' : 'عنوان باید بین ۵ و ۱۰۰ حرف باشد.',
+    desc: v => length(v) >= 15 && length(v) <= 500 ? '' : 'توضیحات باید بین ۱۵ و ۵۰۰ حرف باشد.',
+    category: v => categories.includes(v) ? '' : 'دسته‌بندی معتبر انتخاب کنید.',
+    place: v => length(v) >= 2 && length(v) <= 100 ? '' : 'محل باید بین ۲ و ۱۰۰ حرف باشد.',
     date: (v, today = todayJalali()) => {
       const m = toEn(String(v || '').trim()).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
       if (!m) return 'تاریخ رو به شکل ۱۴۰۵/۰۹/۰۱ بنویس.';
       const [y, mo, d] = m.slice(1).map(Number);
-      if (mo < 1 || mo > 12 || d < 1 || d > (mo <= 6 ? 31 : 30)) return 'این تاریخ معتبر نیست.';
+      if (!y || mo < 1 || mo > 12 || d < 1 || d > monthLength(y,mo)) return 'این تاریخ معتبر نیست.';
       const a = y * 10000 + mo * 100 + d;
       const t = today[0] * 10000 + today[1] * 100 + today[2];
       return a > t ? 'تاریخ نمی‌تونه بعد از امروز باشه.' : '';
@@ -74,6 +89,8 @@
     toFa,
     g2j,
     todayJalali,
+    monthLength,
+    monthOffset,
     rules,
     validateListing,
     assertValidListing

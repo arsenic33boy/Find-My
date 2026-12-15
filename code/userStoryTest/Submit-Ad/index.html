@@ -1,171 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>آگهی جدید | Find My</title>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/frontend/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find My | دانشگاه خاتم</title>
+<link rel="icon" href="/frontend/image/logo.jpg">
+<link rel="stylesheet" href="/frontend/vendor/vazirmatn/index.css">
+<link rel="stylesheet" href="/frontend/local-fonts.css">
+<link rel="stylesheet" href="/frontend/style.css">
+<script defer src="/frontend/validators.js"></script>
+<script defer src="/frontend/api.js"></script>
+<script defer src="/frontend/script.js"></script>
+<script defer src="/frontend/datepicker.js"></script>
 </head>
-
 <body>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#" class="brand"><span class="brand-logo"><img src="/frontend/image/logo.jpg" alt="logoUni"></span>Find My</a>
-      <nav class="nav" aria-label="منوی اصلی">
-        <a href="#" class="active">آگهی‌ها</a>
-        <a href="#">آگهی‌های من</a>
-      </nav>
-      <div class="user" id="headerUser" hidden>
-        <span>
-          <svg viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-          </svg>
-          <strong id="userName">آقای خمسه</strong>
-        </span>
-        <a href="#" id="logout">خروج</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="card auth-card" id="loginPanel">
-      <h1 class="page-title">ورود به Find My</h1>
-      <p class="page-sub">برای ثبت آگهی با ایمیل دانشگاهی خودت وارد شو.</p>
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label class="lbl" for="loginEmail">ایمیل دانشگاهی</label>
-          <input type="email" id="loginEmail" name="university_email"
-                 placeholder="student@university.edu" autocomplete="username" required>
-        </div>
-        <div class="field">
-          <label class="lbl" for="loginPassword">رمز عبور</label>
-          <input type="password" id="loginPassword" name="password"
-                 placeholder="رمز عبور" autocomplete="current-password" required>
-        </div>
-        <p class="auth-error" id="loginError" role="alert" aria-live="polite"></p>
-        <button type="submit" class="btn primary" id="loginBtn">ورود</button>
-      </form>
-    </section>
-
-    <div id="appContent" hidden>
-    <h1 class="page-title">آگهی جدید ثبت کن</h1>
-    <p class="page-sub">هرچی دقیق‌تر بنویسی، صاحب وسیله زودتر پیدا می‌شه.</p>
-
-    <div class="grid">
-      <!-- Form -->
-      <section class="card">
-        <form id="listingForm" novalidate>
-          <div class="form-alert" id="formAlert" role="alert">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 7v6M12 17h.01" />
-            </svg>
-            <span>لطفا موارد مشخص شده را پر کنید</span>
-          </div>
-
-          <div class="field">
-            <span class="lbl">نوع آگهی <span class="req">*</span></span>
-            <div class="type-switch" role="radiogroup">
-              <label>
-                <input type="radio" name="type" value="lost" checked>
-                <span class="type-opt"><span class="dot"></span>یه چیزی گم کردم</span>
-              </label>
-              <label>
-                <input type="radio" name="type" value="found">
-                <span class="type-opt"><span class="dot"></span>یه چیزی پیدا کردم</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="lbl" for="title">عنوان آگهی <span class="req">*</span></label>
-            <input type="text" id="title" name="title" placeholder="مثلاً: کیف لپ‌تاپ سرمه‌ای" maxlength="80">
-            <div class="error-msg" data-for="title"></div>
-          </div>
-
-          <div class="field">
-            <label class="lbl" for="desc">توضیحات <span class="req">*</span></label>
-            <textarea id="desc" name="desc" placeholder="ظاهرش، نشونه‌ها و جزئیات وسیله رو بنویس..."></textarea>
-            <div class="error-msg" data-for="desc"></div>
-          </div>
-
-          <div class="row">
-            <div class="field">
-              <label class="lbl" for="category">دسته‌بندی <span class="req">*</span></label>
-              <select id="category" name="category">
-                <option value="">انتخاب دسته‌بندی</option>
-                <option>الکترونیکی</option>
-                <option>مدارک</option>
-                <option>پوشاک</option>
-                <option>لوازم جانبی</option>
-                <option>سایر</option>
-              </select>
-              <div class="hint">الکترونیکی، مدارک، پوشاک، لوازم جانبی، سایر</div>
-              <div class="error-msg" data-for="category"></div>
-            </div>
-            <div class="field">
-              <label class="lbl" for="place">محل <span class="req">*</span></label>
-              <input type="text" id="place" name="place" placeholder="اسم ساختمون یا جای دقیق">
-              <div class="error-msg" data-for="place"></div>
-            </div>
-          </div>
-
-          <div class="field">
-            <label class="lbl" for="date">تاریخ <span class="req">*</span></label>
-            <input type="text" id="date" name="date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۰۱" dir="rtl">
-            <div class="hint">تاریخ نمی‌تونه بعد از امروز باشه.</div>
-            <div class="error-msg" data-for="date"></div>
-          </div>
-
-          <div class="actions">
-            <button type="submit" class="btn primary" id="submitBtn">ثبت و منتشر کن</button>
-            <button type="button" class="btn" id="cancelBtn">انصراف</button>
-          </div>
-          <p class="required-note">فیلدهای ستاره‌دار حتماً پر بشن.</p>
-        </form>
-      </section>
-
-      <!-- Tips -->
-      <aside class="tips">
-        <h2>یه آگهی خوب، یه قدم نزدیک‌تر</h2>
-        <h3>یه عنوان روشن بنویس</h3>
-        <p>نوع وسیله، رنگ و ویژگی مهمش رو تو عنوان بیار.</p>
-        <h3>جاش رو دقیق بنویس</h3>
-        <p>اسم دانشکده، ساختمون یا طبقه رو بگو.</p>
-        <h3>راحت ارتباط بگیر</h3>
-        <p>فقط ایمیل دانشگاهیت تو آگهی دیده می‌شه، شماره تماس و اطلاعات حساس نذار.</p>
-        <p class="final">وقتی وسیله تحویل داده شد، وضعیت آگهی رو از «آگهی‌های من» عوض کن.</p>
-      </aside>
-    </div>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <span>سامانه گمشده‌ها و پیداشده‌های دانشگاه خاتم</span>
-    <span>با هم کمک کنیم، گمشده‌ها برگردن خونه.</span>
-  </footer>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="modal-backdrop" id="successModal">
-    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="successTitle">
-      <div class="modal-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <h2 id="successTitle">آگهی با موفقیت ثبت شد</h2>
-      <p>آگهی‌ات منتشر شد و تو بخش «آگهی‌های من» می‌تونی ببینیش.</p>
-      <button type="button" class="btn primary" id="successOk">باشه</button>
-    </div>
-  </div>
-
-  <script src="/frontend/validators.js"></script>
-  <script src="/frontend/script.js"></script>
-</body>
-
-</html>
+<header hidden id="header"><div class="wrap row">
+<div class="brand"><img src="/frontend/image/logo.jpg" alt="دانشگاه خاتم">Find My</div>
+<nav><button id="all">آگهی‌ها</button><button id="mine">آگهی‌های من</button></nav>
+<div class="row account"><b id="identity"></b><button id="logout">خروج</button></div>
+</div></header>
+<main class="wrap">
+<section id="welcome" hidden>
+<aside>
+<div class="brand" id="wordmark">Find My</div>
+<h1>چیزی گم کردی؟<br>اینجا پیداش کن!</h1>
+<p>پل ارتباطی تو و دانشگاه برای پیدا کردن وسایل گمشده؛ ساده، امن و دوستانه.</p>
+<ol>
+<li><b>بگرد</b>شاید وسیلت همین‌جا منتظرته.</li>
+<li><b>آگهی بذار</b>مشخصات وسیله و جاش رو دقیق بنویس.</li>
+<li><b>به صاحبش برسون</b>با ایمیل دانشگاهی هماهنگ کن.</li>
+</ol>
+<div>یه کمک کوچیک، یه خیال راحت.</div>
+</aside>
+<div class="auth">
+<div class="tabs"><button id="signin" aria-pressed="true">ورود</button><button id="signup" aria-pressed="false">ثبت‌نام</button></div>
+<form id="login">
+<h2>خوش برگشتی!</h2><p>برای پیگیری گمشده‌هات وارد حسابت شو.</p>
+<label>ایمیل دانشگاهی<input name="university_email" type="email" dir="ltr" placeholder="Example@khatam.ac.ir" autocomplete="username" required></label>
+<label>رمز عبور<input name="password" type="password" dir="ltr" placeholder="رمزت رو وارد کن" autocomplete="current-password" required></label>
+<p class="error" role="alert"></p>
+<button>ورود به حسابم</button>
+<small>حساب نداری؟ با مدیر دانشگاه تماس بگیر.</small>
+</form>
+<section id="signupHelp" hidden><h2>دریافت حساب دانشگاهی</h2>
+<p>ثبت‌نام را مسئول دانشگاه انجام می‌دهد. برای دریافت حساب، ایمیل دانشگاهی‌ات را به مسئول سامانه بده.</p>
+<button id="backLogin">بازگشت به ورود</button></section>
+</div></section>
+<section id="board" hidden>
+<div class="row title"><div><b id="eyebrow">دانشگاهی‌ها، کنار هم</b><h1 id="heading"></h1><p id="subtitle"></p></div>
+<button id="add">＋ آگهی جدید</button><span id="staffLabel">پنل کارکنان دانشگاه</span></div>
+<div id="stats"></div>
+<section id="panel">
+<div class="tools row">
+<form id="search"><button aria-label="جست‌وجو"></button><input type="search" name="q" aria-label="عبارت جست‌وجو" placeholder="دنبال چی می‌گردی؟ اسم وسیله، مکان یا توضیحات…" maxlength="500"></form>
+<select id="kind" aria-label="نوع آگهی"><option value="">همه آگهی‌ها</option><option value="LOST">گمشده</option><option value="FOUND">پیداشده</option></select>
+<select id="category" aria-label="دسته‌بندی"><option value="">همه دسته‌بندی‌ها</option></select>
+<div id="statuses" class="tabs"><button data-status="">همه آگهی‌ها</button><button data-status="ACTIVE">فعال</button><button data-status="RETURNED">بازگردانده‌شده</button></div>
+</div>
+<div id="counts" class="row"><b id="count"></b><small>مرتب‌سازی: جدیدترین‌ها اول</small></div>
+<div id="results" aria-live="polite"></div>
+<div class="row" id="pages"></div></section>
+</section>
+<section id="editor" hidden>
+<div class="title"><h1>آگهی جدید بذار</h1><p>هرچی دقیق‌تر بنویسی، صاحب وسیله زودتر پیدا می‌شه.</p></div>
+<div class="columns">
+<form id="create" class="box" novalidate>
+<fieldset><legend>نوع آگهی *</legend><div class="pair">
+<label><input type="radio" value="LOST" name="type" checked>یه چیزی گم کردم</label>
+<label><input type="radio" value="FOUND" name="type">یه چیزی پیدا کردم</label>
+</div></fieldset>
+<label>عنوان آگهی *<input name="title" placeholder="مثلاً کیف لپ‌تاپ سرمه‌ای" required></label>
+<label>توضیحات *<textarea rows="3" name="desc" placeholder="ظاهرش، نشونه‌ها و جزئیات وسیله رو بنویس…" required></textarea></label>
+<div class="pair"><label>دسته‌بندی *<select name="category" required><option value="">انتخاب دسته‌بندی</option></select></label>
+<label>محل *<input name="place" placeholder="اسم ساختمون یا جای دقیق" required></label></div>
+<div class="date-field">
+<label for="itemDate">تاریخ شمسی *</label>
+<input id="itemDate" name="date" required dir="ltr" placeholder="۱۴۰۵/۰۹/۰۱" autocomplete="off" aria-describedby="dateHint" aria-haspopup="dialog" aria-controls="picker">
+<button type="button" id="pickDate" aria-label="انتخاب تاریخ شمسی" aria-haspopup="dialog" aria-controls="picker"></button>
+</div><small id="dateHint">تاریخ نمی‌تونه بعد از امروز باشه.</small>
+<p class="error" role="alert"></p>
+<div class="row"><button type="submit">ثبت و منتشر کن</button><button type="button" class="light back">انصراف</button></div>
+<small>فیلدهای ستاره‌دار ضروری هستند.</small>
+</form>
+<aside class="guide"><h3>یه آگهی خوب، یه قدم نزدیک‌تر</h3>
+<b>یه عنوان روشن بنویس</b><p>نوع وسیله، رنگ و ویژگی مهمش رو تو عنوان بیار.</p>
+<b>جاش رو دقیق بنویس</b><p>اسم دانشکده، ساختمون یا طبقه رو بگو.</p>
+<b>راه ارتباط امن</b><p>فقط ایمیل دانشگاهی‌ت تو آگهی دیده می‌شه. شماره تماس و اطلاعات حساس نذار.</p>
+<b>وقتی وسیله تحویل داده شد، وضعیت آگهی رو از «آگهی‌های من» عوض کن.</b></aside>
+</div></section>
+<section id="detail" hidden><button class="back text">→ ‌ برگرد به آگهی‌ها</button><div class="columns" id="content"></div></section>
+<section id="outcome" hidden class="box empty"><h2></h2><p></p><button class="back">بازگشت به آگهی‌ها</button></section>
+<p role="status" id="notice" hidden></p>
+</main>
+<dialog id="confirm"><small></small><h2></h2><p></p><form method="dialog" class="pair"><button value="yes"></button><button value="no" class="light" autofocus>انصراف</button></form></dialog>
+<dialog id="picker" aria-labelledby="pickerTitle">
+<div class="row"><h3 id="pickerTitle">انتخاب تاریخ شمسی</h3><button id="dismissDate" aria-label="بستن">×</button></div>
+<div class="month-nav">
+<button id="prevMonth" aria-label="ماه قبل">›</button>
+<select id="pickMonth" aria-label="ماه"></select>
+<select id="pickYear" aria-label="سال"></select>
+<button id="nextMonth" aria-label="ماه بعد">‹</button>
+</div>
+<div class="weekdays" aria-hidden="true"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div>
+<div id="days" role="group" aria-label="روزهای ماه"></div>
+<div class="row date-footer"><small id="datePreview" aria-live="polite"></small><button id="today">امروز</button></div>
+</dialog>
+<footer class="wrap row"><span>سامانه گمشده‌ها و پیداشده‌های دانشگاه خاتم</span><span>با هم کمک کنیم، گمشده‌ها برگردن خونه.</span></footer>
+</body></html>

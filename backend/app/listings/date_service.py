@@ -45,9 +45,9 @@ def parse_item_date(value):
         match = re.fullmatch(r"(\d{4})/(\d{1,2})/(\d{1,2})", value)
         if match:
             jy, jm, jd = map(int, match.groups())
-            if not (1 <= jm <= 12):
+            if not jy or not (1 <= jm <= 12):
                 raise ValueError
-            max_day = 31 if jm <= 6 else (30 if jm <= 11 else 30)
+            max_day = 31 if jm <= 6 else 30
             if not (1 <= jd <= max_day):
                 raise ValueError
             if jm == 12 and jd == 30:

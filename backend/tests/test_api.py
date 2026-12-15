@@ -18,7 +18,7 @@ def test_unauthenticated_api_returns_401(client):
 
 def test_student_can_create_listing_and_browse(client):
     login(client)
-    response = client.post("/api/listings", json={"type":"LOST", "title":"Blue laptop bag", "description":"A blue laptop bag with a small silver tag.", "category":"Accessories", "location":"Main library", "item_date":"1405/09/01"})
+    response = client.post("/api/listings", json={"type":"LOST", "title":"Blue laptop bag", "description":"A blue laptop bag with a small silver tag.", "category":"Accessories", "location":"Main library", "item_date":"1400/09/01"})
     assert response.status_code == 201
     assert response.json["listing"]["status"] == "ACTIVE"
     assert response.json["listing"]["is_deleted"] is False

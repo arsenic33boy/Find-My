@@ -1,0 +1,7 @@
+# Workstation-only assets and data
+/code/userStoryTest/Submit-Ad/fonts/
+/code/userStoryTest/Submit-Ad/local-fonts.css
+*.db
+*.db-*
+.env
+~$*.docx

@@ -27,6 +27,10 @@ class User(UserMixin, db.Model):
     role = db.Column(db.Enum(Role, native_enum=False, values_callable=lambda e: [x.value for x in e]), nullable=False)
     listings = db.relationship("Listing", back_populates="reporter", lazy="select")
 
+    @db.validates("university_email")
+    def normalize_email(self, key, value):
+        return value.strip().lower()
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 

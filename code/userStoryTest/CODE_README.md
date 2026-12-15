@@ -1,3 +1,5 @@
+> راهنمای قدیمی تمرین فرم ثبت آگهی در ادامه آمده است. برای اجرای نسخه کامل و تست‌های فعلی، [راهنمای اصلی](../../README.md) را ببینید.
+
 <div dir="rtl">
 
 # Find My — فرم ثبت آگهی (تکلیف شش)
@@ -16,7 +18,7 @@ code/
     │   ├── invalidTest.js
     │   ├── listing.test.js
     │   └── package.json
-    └── userStory_test/
+    └── Submit-Ad/
         ├── image/
         │   └── logo.jpg
         ├── index.html

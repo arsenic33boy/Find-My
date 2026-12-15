@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify
 from flask_login import login_user, logout_user, current_user, login_required
-from ..services.auth_service import authenticate
+from .service import authenticate
 from ..errors import APIError
 from ..utils import json_body
 

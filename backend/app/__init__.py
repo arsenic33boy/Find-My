@@ -5,9 +5,9 @@ from flask_login import LoginManager
 from .config import Config
 from .extensions import db, csrf
 from .models import User
-from .routes.auth import auth_bp
-from .routes.listings import listings_bp
-from .routes.staff import staff_bp
+from .auth.routes import auth_bp
+from .listings.routes import listings_bp
+from .staff.routes import staff_bp
 from .errors import APIError, register_error_handlers
 
 login_manager = LoginManager()
@@ -32,11 +32,39 @@ def create_app(test_config=None):
     os.makedirs(app.instance_path, exist_ok=True)
     db.init_app(app)
     login_manager.init_app(app)
+    # Resolve 401/403 before Flask-WTF checks a missing CSRF token (BR12).
+    from flask import request
+    from flask_login import current_user
+
+    @app.before_request
+    def authorize_api():
+        if request.blueprint not in ("auth", "staff", "listings") or request.endpoint == "auth.login":
+            return
+        if not current_user.is_authenticated:
+            return unauthorized()
+        if request.blueprint in ("staff", "listings"):
+            required = "STAFF" if request.blueprint == "staff" else "STUDENT"
+            if current_user.role.value != required:
+                raise APIError(403, "FORBIDDEN", "You do not have permission to perform this operation.")
+
+    @app.after_request
+    def private_api(response):
+        if request.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
     csrf.init_app(app)
 
     @app.get("/")
     def frontend_index():
         return send_from_directory(frontend_dir, "index.html")
+
+    @app.get("/frontend/local-fonts.css")
+    def local_fonts():
+        # Optional, locally licensed webfonts. A fresh checkout uses system fonts.
+        if not (frontend_dir / "local-fonts.css").is_file():
+            return app.response_class("", mimetype="text/css")
+        return send_from_directory(frontend_dir, "local-fonts.css")
 
     @app.get("/frontend/<path:filename>")
     def frontend_assets(filename):
@@ -68,7 +96,7 @@ def create_app(test_config=None):
         """Create a pre-registered account (registration is intentionally not public)."""
         import getpass
         from .models import Role
-        from .services.auth_service import normalize_email
+        from .auth.service import normalize_email
         name = input("Full name: ").strip()
         email = normalize_email(input("University email: "))
         role_text = input("Role (STUDENT/STAFF): ").strip().upper()
@@ -86,5 +114,27 @@ def create_app(test_config=None):
         db.session.add(user)
         db.session.commit()
         print(f"Created {role_text} account: {email}")
+
+    @app.cli.command("seed-demo")
+    def seed_demo():
+        """Create local demo users without changing existing credentials."""
+        import secrets
+        from .models import Role
+        db.create_all()
+        created = []
+        for name, role in [("admin", Role.STAFF), ("student", Role.STUDENT)]:
+            email = name + "@demo.test"
+            if User.query.filter_by(university_email=email).first():
+                continue
+            user = User(name=name.title(), university_email=email, role=role)
+            password = secrets.token_urlsafe(12)
+            user.set_password(password)
+            db.session.add(user)
+            created.append((email, password))
+        db.session.commit()
+        for email, password in created:
+            print(email, password)
+        if not created:
+            print("Demo accounts already exist. Passwords unchanged.")
 
     return app

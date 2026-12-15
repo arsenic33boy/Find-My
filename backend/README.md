@@ -29,10 +29,10 @@ Create pre-registered users individually. Choose `STUDENT` or `STAFF`. There is 
 ## Run
 
 ```bash
-flask --app run.py run --debug
+python run.py
 ```
 
-Health check: `GET http://127.0.0.1:5000/api/health`.
+Health check: `GET http://127.0.0.1:5057/api/health`.
 
 ## Tests
 
@@ -51,5 +51,5 @@ See `API.md`. The API uses cookie-based sessions and CSRF tokens. Get a CSRF tok
 - Enforces all SRS length constraints, trimmed text, normalized email, and date-not-in-future validation. Accepts the existing Persian form field aliases (`place`, `date`, `desc`) and category labels, normalizing them to the SRS schema.
 - Uses `is_deleted` soft deletion; never physically deletes listings through the API.
 - Students see only active, non-deleted listings; staff see all non-deleted listings.
-- Listing detail responses expose only reporter name and university email, never password hashes.
-- No messaging, matching, notifications, image uploads, password reset, public registration, or online ownership verification are added because they are outside the approved SRS scope. The older `view_item_details.feature` mentions images, but SRS §4.4/§6 and data model §3.2 explicitly say images are not in scope; this backend follows the SRS.
+- Listing detail responses expose only reporter university email, never password hashes.
+- No messaging, matching, notifications, image uploads, password reset, public registration, or online ownership verification are added because they are outside the approved SRS scope. The older `view_item_details.feature` mentions images, but the user stories explicitly exclude them.

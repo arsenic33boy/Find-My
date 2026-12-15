@@ -1,0 +1,5 @@
+{
+  "name": "find-my-browser-check",
+  "private": true,
+  "devDependencies": { "playwright-core": "1.66.0" }
+}

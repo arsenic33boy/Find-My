@@ -1,5 +1,5 @@
 
-const { validateListing, assertValidListing } = require('../userStory_test/validators');
+const { validateListing, assertValidListing } = require('../Submit-Ad/validators');
 
 const TODAY = [1405, 9, 1];
 
