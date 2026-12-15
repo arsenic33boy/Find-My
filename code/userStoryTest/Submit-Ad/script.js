@@ -23,7 +23,11 @@ function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
   svg.setAttribute('viewBox','0 0 24 24');
   svg.setAttribute('aria-hidden','true');
-  svg.innerHTML = '<path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" d="' + paths[name] + '"/>';
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  for (const [k,v] of [['stroke','currentColor'],['stroke-width','1.8'],['stroke-linecap','round'],['stroke-linejoin','round'],['fill','none'],['d',paths[name] || '']]) {
+    path.setAttribute(k,v);
+  }
+  svg.append(path);
   return svg;
 }
 function button(label, handler, cls='light') {
@@ -121,7 +125,7 @@ function render() {
     if (statusFilter && r.status !== statusFilter) return false;
     if ($('kind').value && r.type !== $('kind').value) return false;
     if ($('category').value && r.category !== $('category').value) return false;
-    return [r.title,r.description,r.location,managed ? r.reporter.university_email : '']
+    return [r.title,r.description,r.location,managed ? (r.reporter?.university_email || '') : '']
       .some(v => v.toLowerCase().includes(term));
   });
   for (const b of $('statuses').children) b.setAttribute('aria-pressed',String(b.dataset.status === statusFilter));
@@ -240,12 +244,13 @@ function action(r,remove) {
     dialog.onclose = async ()=>{
       if (dialog.returnValue!=='yes' || !user) return;
       const request = revision;
-      let message;
       try {
         await api(base()+'/'+r.id+(remove?'':'/return'),remove?'DELETE':'PATCH');
-        message = remove?'آگهی حذف شد.':'بازگشت وسیله ثبت شد.';
-      } catch (error) {message = error.message;}
-      if (user && request===revision) {await refresh();notify(message);}
+        if (user && request===revision) {
+          await refresh();
+          notify(remove?'آگهی حذف شد.':'بازگشت وسیله ثبت شد.');
+        }
+      } catch (error) {if (user && request===revision) notify(error.message);}
     };
     dialog.showModal();
   },remove?'danger':'return');
