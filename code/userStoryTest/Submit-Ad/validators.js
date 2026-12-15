@@ -1,4 +1,3 @@
-
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Validators = factory();
@@ -49,6 +48,7 @@
     title: v => length(v) >= 5 && length(v) <= 100 ? '' : 'عنوان باید بین ۵ و ۱۰۰ حرف باشد.',
     desc: v => length(v) >= 15 && length(v) <= 500 ? '' : 'توضیحات باید بین ۱۵ و ۵۰۰ حرف باشد.',
     category: v => categories.includes(v) ? '' : 'دسته‌بندی معتبر انتخاب کنید.',
+    type: v => ['LOST', 'FOUND'].includes(String(v || '').trim().toUpperCase()) ? '' : 'نوع آگهی (گمشده یا پیداشده) را انتخاب کنید.',
     place: v => length(v) >= 2 && length(v) <= 100 ? '' : 'محل باید بین ۲ و ۱۰۰ حرف باشد.',
     date: (v, today = todayJalali()) => {
       const m = toEn(String(v || '').trim()).match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
