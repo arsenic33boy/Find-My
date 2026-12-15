@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from ..errors import APIError
 from ..models import Listing, ListingType, ListingStatus, CATEGORIES
 from .date_service import parse_item_date
@@ -28,7 +29,8 @@ def validate_listing_payload(data):
     if listing_type not in ("LOST", "FOUND"): errors["type"] = "Type must be LOST or FOUND."
     try:
         item_date = parse_item_date(data.get("item_date", data.get("date")))
-        if item_date > date.today(): errors["item_date"] = "Item date cannot be in the future."
+        today_local = datetime.now(ZoneInfo("Asia/Tehran")).date()
+        if item_date > today_local: errors["item_date"] = "Item date cannot be in the future."
     except ValueError as exc:
         errors["item_date"] = str(exc)
         item_date = None
@@ -47,7 +49,7 @@ def student_listings(query=""):
 
 
 def own_listings(user, query=""):
-    return repository.search(query, active_only=True, owner=user.id)
+    return repository.search(query, active_only=False, owner=user.id)
 
 
 def get_student_detail(listing_id):
